@@ -7,7 +7,7 @@
 - Proibido: sigla crua sem expandir, jargão solto, "é só rodar X" sem dizer em palavras o que X faz e por quê.
 
 > Briefing operacional do projeto. Lido pelo Claude Code ao abrir o repo.
-> **Última atualização:** 22-nov-2026.
+> **Última atualização:** 01-jan-2027.
 > **Memória persistente do projeto:** @docs/MEMORY.md
 
 -----
@@ -45,7 +45,7 @@ Quem recebe o pedido faz o serviço inteiro: não devolve etapa ao operador nem 
 4. **Leito ocupado:** o banco recusa. Não gravar por cima nem reaproveitar a linha do paciente anterior: perguntar ao operador o desfecho e a data dele, dar a alta (`dar_alta_paciente`) e então admitir.
 5. **Erro do banco em português é instrução:** corrigir o dado e gravar de novo. Não contornar a trava nem mudar a estrutura do banco.
 6. **No fim, ler de volta o que gravou** e dizer ao operador, em lista curta, o que entrou em cada leito e o que ficou de fora por falta de fonte.
-7. **Skills com o prefixo `anthropic-skills:`** (ex.: `anthropic-skills:sasi-ingest-export`) são as cópias instaladas no claude.ai. Para nome de campo, limiar e gravação valem o manual do banco e a versão do repositório `doutortenente/claude-workspace`. Para o formato da nota de admissão vale a `admissao-uti` instalada no claude.ai, que é a mais nova (reescrita depois de 10-out-2026, entrega em Word).
+7. **Skills com o prefixo `anthropic-skills:`** são cópias instaladas no claude.ai. Em 01-jan-2027 a conta não tem `sasi-ingest-export` nem `admissao-uti` instaladas; as duas moram no repositório `doutortenente/plantao-ao-vivo`, pasta `skills/`. Para nome de campo, limiar e gravação vale o manual do banco (item 1). Para o formato da nota de admissão vale a `admissao-uti` desse repositório.
 
 -----
 
@@ -135,15 +135,15 @@ Estado atual, o que o app ainda não faz e pendências: `docs/STATUS.md`. Débit
 
 ## 7. Doutrina clínica (skills + templates)
 
-Fonte da verdade: **`docs/_SASI_TEMPLATE_BASE_v2.md`** (Ramo C). A anatomia é idêntica nas skills `sasi-ingest-export` e `admissao-uti` (que moram em `doutortenente/claude-workspace`): quem mudar a anatomia numa delas atualiza a outra e o template na mesma entrega (divergência = bug clínico-legal).
+A anatomia é idêntica nas skills `sasi-ingest-export` e `admissao-uti`: quem mudar a anatomia numa delas atualiza a outra na mesma entrega (divergência = bug clínico-legal).
 
-**Skills:** moram no repositório `doutortenente/claude-workspace`, pasta `skills-que-prestam/01-pacote-skills-medicas/`. Ler o `SKILL.md` da skill antes de processar. Em 22-nov-2026 `sasi-ingest-export` e `controles-vitais-janela` passaram a usar os termos e os limiares do design. A cópia instalada no claude.ai não é atualizada por este repositório e ainda usa os termos antigos; o banco converte na entrada (§4). Quem grava sem a skill atualizada segue o manual do banco e esbarra nas travas (§4).
+**Skills:** moram no repositório `doutortenente/plantao-ao-vivo`, pasta `skills/`. Ler o `SKILL.md` da skill antes de processar. Este repositório não atualiza essas skills: onde a skill usar termo antigo, o banco converte na entrada (§4), e quem grava segue o manual do banco e esbarra nas travas (§4).
 
 - `sasi-ingest-export` — extrai dados de fotos/PDFs/laudos → payload JSON validado; gera “Exportar Evolução” e “Exportar Turno”.
 - `admissao-uti` — nota de admissão (modo D1).
 - `controles-vitais-janela` — folha de enfermagem → sumário 24h/12h + flags.
 
-**References** de `sasi-ingest-export`: `00-estilo-texto-clinico`, `01-schema-eventos-clinicos`, `02-extraction-dictionary`, `03-clinical-sanity-checks`, `04-export-evolucao-template`, `05-export-passagem-turno`, `06-api-automation-prompts`, `07-export-prescricao-ordenada`, `08-p0-banco-10ago`.
+**References** de `sasi-ingest-export`: `00-estilo-texto-clinico`, `02-extraction-dictionary`, `03-clinical-sanity-checks`, `07-export-prescricao-ordenada`.
 
 **Espelhos antigos** (não conferidos em 22-nov-2026; podem estar desatualizados): Notion, espaço SASI, página “Doutrina SASI — SKILLs & Templates”; Drive “SASI — Arquivo de Operação” (`SASI_OBSIDIAN_doutrina.zip`).
 
@@ -153,7 +153,7 @@ Fonte da verdade: **`docs/_SASI_TEMPLATE_BASE_v2.md`** (Ramo C). A anatomia é i
 src/            telas e código do app (app/ = rotas, components/, lib/)
 public/         fontes (Atkinson Hyperlegible)
 e2e/            conferência automática com banco falso (falso.cjs, confere.cjs, fotos.cjs)
-docs/           MEMORY.md, STATUS.md, _SASI_TEMPLATE_BASE_v2.md
+docs/           MEMORY.md, STATUS.md
 supabase/       migrations/, snippets/ (plantao.sql, molde_paciente.sql), functions/ (ocr-ingest, ingest-patient), config.toml
 mcp-server/     pacote à parte: skills → Supabase
 .github/        workflows/ci.yml, PULL_REQUEST_TEMPLATE.md

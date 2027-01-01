@@ -5,8 +5,7 @@
 ```
 docs/
 ├── MEMORY.md                    ← este arquivo (hub)
-├── STATUS.md                    ← estado autoritativo do projeto
-└── _SASI_TEMPLATE_BASE_v2.md    ← template-base clínico (Ramo C)
+└── STATUS.md                    ← estado autoritativo do projeto
 ```
 
 ## Mapa
@@ -20,7 +19,6 @@ docs/
 | MCP | `mcp-server/src/` | skills → Supabase |
 | Ingest | skill + MCP | Claude → JSON → deploy |
 | Motor | banco (view `vw_eventos_tendencia`; `vw_sofa_diario` ficou parada) | tendências — **não** há pacote local |
-| Doutrina | `docs/_SASI_TEMPLATE_BASE_v2.md` | template-base Ramo C |
 | Consultas plantão | `supabase/snippets/plantao.sql` | SQL ad-hoc no DataGrip |
 | Conferência | `e2e/` | testes automáticos com banco falso (só dados fictícios) |
 
